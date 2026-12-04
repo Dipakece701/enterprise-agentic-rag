@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "doc_id": "sec-policy-01",
+      "tenant_id": "acme_corp",
+      "title": "Enterprise Security & Encryption Policy",
+      "source": "security_handbook",
+      "content": "# Data Encryption at Rest\nAll customer PII and financial records must be encrypted at rest using AES-256-GCM with customer-managed KMS keys rotated every 90 days.\n\n# Zero Trust Network Access\nEvery microservice must authenticate via mTLS and short-lived OIDC tokens. Direct public internet ingress to internal databases is strictly prohibited."
+    },
+    {
+      "doc_id": "sla-tiers-02",
+      "tenant_id": "acme_corp",
+      "title": "Enterprise SLA & Support Tiers",
+      "source": "customer_ops",
+      "content": "# Platinum SLA Tier\nPlatinum enterprise customers receive a 99.99% uptime SLA, 15-minute P1 incident response time, and dedicated multi-region failover.\n\n# Standard SLA Tier\nStandard tier customers receive a 99.9% uptime SLA and 4-hour P1 incident response during business hours."
+    },
+    {
+      "doc_id": "runbook-db-03",
+      "tenant_id": "acme_corp",
+      "title": "PostgreSQL Failover Runbook",
+      "source": "sre_runbooks",
+      "content": "# Primary Database Failover\nWhen primary PostgreSQL replication lag exceeds 30 seconds or health checks fail for 3 consecutive probes, promote the synchronous standby replica using patronictl failover and verify PgBouncer connection draining."
+    },
+    {
+      "doc_id": "beta-secret-04",
+      "tenant_id": "beta_inc",
+      "title": "Beta Inc Internal Roadmap",
+      "source": "confidential",
+      "content": "# Project Helios\nBeta Inc is launching Project Helios exclusively in Q4 with proprietary pricing tiers."
+    }
+  ],
+  "eval_samples": [
+    {
+      "sample_id": "eval_1",
+      "tenant_id": "acme_corp",
+      "query": "What encryption standard and key rotation period are required for customer PII?",
+      "expected_doc_ids": ["sec-policy-01"],
+      "expected_keywords": ["AES-256-GCM", "90"]
+    },
+    {
+      "sample_id": "eval_2",
+      "tenant_id": "acme_corp",
+      "query": "Compare the Platinum SLA tier uptime and P1 response time versus the Standard SLA tier.",
+      "expected_doc_ids": ["sla-tiers-02"],
+      "expected_keywords": ["99.99%", "15-minute"]
+    },
+    {
+      "sample_id": "eval_3",
+      "tenant_id": "acme_corp",
+      "query": "How do we handle primary PostgreSQL replication lag failover and what mTLS authentication is required?",
+      "expected_doc_ids": ["runbook-db-03", "sec-policy-01"],
+      "expected_keywords": ["patronictl", "mTLS"]
+    }
+  ]
+}
