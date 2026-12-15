@@ -1,4 +1,4 @@
-# DocIntel — Shareable Project Walkthrough & Architecture Brief
+# DocIntel  Project Walkthrough & Architecture Brief
 
 >DocIntel is an **Enterprise Agentic Hybrid RAG & Automated CI/CD Evaluation Platform** built to solve the real-world production challenges of enterprise LLM systems: retrieval accuracy on technical terms, multi-tenant data isolation, PII/prompt-injection safety, LLM cost/latency optimization, and automated quality regression gates.
 
